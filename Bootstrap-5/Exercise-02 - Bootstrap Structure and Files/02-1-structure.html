@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>02-1 - Bootstrap Structure</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light-subtle">
+  <main class="container py-4">
+    <div class="text-center mb-4">
+      <h2 class="mb-2">Bootstrap Folder Structure</h2>
+      <p class="text-muted">A simple map of the pieces you usually work with after downloading or installing Bootstrap.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="p-4 bg-white border rounded-4 shadow-sm h-100">
+          <h5>CSS Folder</h5>
+          <p class="mb-0">Stores the compiled stylesheets, minified files, and source maps used by the UI.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4 bg-white border rounded-4 shadow-sm h-100">
+          <h5>JS Folder</h5>
+          <p class="mb-0">Includes component scripts and the bundle file that already contains Popper where it is needed.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4 bg-white border rounded-4 shadow-sm h-100">
+          <h5>Icons Folder</h5>
+          <p class="mb-0">Keeps icon assets when Bootstrap Icons are installed alongside the framework.</p>
+        </div>
+      </div>
+    </div>
+    <div class="alert alert-info mt-4 mb-0 rounded-4">The bundle file is usually the easiest starting point because it already includes Popper.</div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

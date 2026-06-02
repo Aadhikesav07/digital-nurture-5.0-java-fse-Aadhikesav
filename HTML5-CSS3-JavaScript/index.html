@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script defer src="main.js"></script>
+    <style>
+        body {
+            background-color: #f4efe8;
+        }
+
+        .intro-banner {
+            border-top: 4px solid #bd4c2b;
+        }
+    </style>
+</head>
+<body>
+    <header id="portalHeader" class="intro-banner">
+        <p class="eyebrow">Neighbourhood updates and registrations</p>
+        <h1>Local City Council Portal</h1>
+        <p class="header-copy">Event discovery, quick sign-up, community resources, and local support in one place.</p>
+    </header>
+
+    <nav id="portalNav" aria-label="Primary navigation">
+        <a href="#welcomeArea">Home</a>
+        <a href="#eventHub">Events</a>
+        <a href="#bulletinBoard">Bulletin</a>
+        <a href="#registrationHub">Register</a>
+        <a href="#contactDesk">Contact</a>
+        <a href="help.html" target="_blank" rel="noreferrer">Help</a>
+    </nav>
+
+    <main id="welcomeArea">
+        <section class="hero-shell">
+            <div id="welcomePanel">
+                <p class="section-tag">Community spotlight</p>
+                <h2 class="hero-title">Welcome to our Community Portal</h2>
+                <p>
+                    Community news, events, and registration details in one easy space.
+                    <span class="accent-note">Special offer: free entry to first 50 registrants!</span>
+                </p>
+            </div>
+            <aside class="hero-aside">
+                <h3>What you can do here</h3>
+                <ul class="quick-list">
+                    <li>Browse upcoming local activities</li>
+                    <li>Register and save your event preference</li>
+                    <li>Check schedules, media, and support details</li>
+                </ul>
+            </aside>
+        </section>
+    </main>
+
+    <section id="announcementBoard" class="panel-block">
+        <div class="section-headline">
+            <h2><span id="announcementHeadingLabel">Latest Announcements</span></h2>
+            <span id="announcementSpinner" class="busy-dot is-hidden" aria-hidden="true"></span>
+        </div>
+        <ul id="announcementFeed"></ul>
+    </section>
+
+    <section id="eventHub" class="panel-block">
+        <div class="section-headline stack-mobile">
+            <div>
+                <h2>Upcoming Events</h2>
+                <p id="eventStatusLabel" class="status-copy">Loading event data...</p>
+            </div>
+            <span id="eventSpinner" class="busy-dot is-hidden" aria-hidden="true"></span>
+        </div>
+
+        <div class="finder-bar">
+            <input type="text" id="eventLookup" placeholder="Search event by name...">
+            <select id="eventCategory">
+                <option value="all">All Categories</option>
+                <option value="community">Community</option>
+                <option value="food">Food</option>
+                <option value="workshop">Tech</option>
+                <option value="sports">Sports</option>
+                <option value="art">Cultural</option>
+            </select>
+        </div>
+
+        <div id="eventGrid"></div>
+
+        <div id="galleryDeck">
+            <div class="gallery-grid">
+                <figure class="gallery-card">
+                    <img src="images/event1.png" alt="Community cleanup" title="Community Cleanup Drive" class="gallery-shot">
+                    <figcaption>Community Cleanup Drive</figcaption>
+                </figure>
+                <figure class="gallery-card">
+                    <img src="images/event2.png" alt="Tree plantation" title="Tree Plantation" class="gallery-shot">
+                    <figcaption>Tree Plantation</figcaption>
+                </figure>
+                <figure class="gallery-card">
+                    <img src="images/event3.png" alt="Food festival" title="Food Festival" class="gallery-shot">
+                    <figcaption>Food Festival</figcaption>
+                </figure>
+                <figure class="gallery-card">
+                    <img src="images/event4.png" alt="Tech meetup" title="Tech Meetup" class="gallery-shot">
+                    <figcaption>Tech Meetup</figcaption>
+                </figure>
+                <figure class="gallery-card">
+                    <img src="images/event5.png" alt="Marathon" title="Marathon" class="gallery-shot">
+                    <figcaption>Marathon</figcaption>
+                </figure>
+                <figure class="gallery-card">
+                    <img src="images/event6.png" alt="Cultural event" title="Cultural Event" class="gallery-shot">
+                    <figcaption>Cultural Event</figcaption>
+                </figure>
+            </div>
+            <p class="helper-copy">Double-click any image to enlarge it.</p>
+        </div>
+    </section>
+
+    <section id="scheduleBoard" class="panel-block">
+        <h2>Event Schedule</h2>
+        <table class="schedule-grid">
+            <thead>
+                <tr>
+                    <th>Event</th>
+                    <th>Date</th>
+                    <th>Venue</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Community Cleanup Drive</td><td>2026-07-15</td><td>Central Park</td></tr>
+                <tr><td>Tree Plantation</td><td>2026-07-22</td><td>City Garden</td></tr>
+                <tr><td>Food Festival</td><td>2026-08-10</td><td>Town Square</td></tr>
+                <tr><td>Tech Meetup</td><td>2026-08-24</td><td>Library Hall</td></tr>
+                <tr><td>Marathon</td><td>2026-09-05</td><td>Riverfront</td></tr>
+                <tr><td>Cultural Event</td><td>2026-09-20</td><td>Auditorium</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="registrationHub" class="panel-block">
+        <h2>Participant Registration</h2>
+        <div class="registration-shell">
+            <form id="registrationForm">
+                <div class="field-row">
+                    <label for="visitorName">Full Name</label>
+                    <input type="text" id="visitorName" name="fullName" placeholder="Your full name" required autofocus>
+                </div>
+
+                <div class="field-row">
+                    <label for="visitorEmail">Email Address</label>
+                    <input type="email" id="visitorEmail" name="userEmail" placeholder="you@example.com" required>
+                </div>
+
+                <div class="field-row">
+                    <label for="phoneInput">Phone</label>
+                    <input type="tel" id="phoneInput" name="phone" placeholder="10-digit phone">
+                </div>
+
+                <div class="field-row">
+                    <label for="visitDate">Date of Attendance</label>
+                    <input type="date" id="visitDate" name="attendDate" required>
+                </div>
+
+                <div class="field-row">
+                    <label for="selectedEvent">Event Type</label>
+                    <select id="selectedEvent" name="eventSelection" required>
+                        <option value="">-- Choose --</option>
+                        <option value="cleanup">Community Cleanup Drive</option>
+                        <option value="plantation">Tree Plantation</option>
+                        <option value="food">Food Festival</option>
+                        <option value="workshop">Tech Meetup</option>
+                        <option value="sports">Marathon</option>
+                        <option value="art">Cultural Event</option>
+                    </select>
+                </div>
+
+                <p class="fee-line">Fee: <span id="feeBadge">Free</span></p>
+
+                <div class="field-row">
+                    <label for="messageInput">Message / Special Requests</label>
+                    <textarea id="messageInput" name="message" rows="4" placeholder="Any requirements..."></textarea>
+                </div>
+
+                <p class="meter-copy">Characters: <span id="messageCount">0</span></p>
+                <button type="submit" id="submitRegistration">Submit Registration</button>
+            </form>
+
+            <div class="registration-sidecar">
+                <output id="registrationReceipt"></output>
+                <p id="submissionNote"></p>
+                <div class="tool-row">
+                    <button id="clearPreferenceBtn" type="button">Clear Preferences</button>
+                    <button id="nearbyEventsBtn" type="button">Find Nearby Events</button>
+                </div>
+                <div id="locationOutput"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="bulletinBoard" class="panel-block bulletin-layout">
+        <div>
+            <h2>Community Bulletin</h2>
+            <p>Local updates and volunteer opportunities.</p>
+        </div>
+        <p class="framework-note">React or Vue can make large portals easier to maintain with reusable components.</p>
+    </section>
+
+    <section id="videoShowcase" class="panel-block">
+        <h2>Community Cultural Celebration</h2>
+        <p class="helper-copy">Video: Community Cultural Celebration</p>
+        <div class="video-frame">
+            <video id="portalVideo" controls muted playsinline>
+                <source src="media/promo.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <p id="videoStatus"></p>
+        </div>
+    </section>
+
+    <section id="contactDesk" class="panel-block">
+        <h2>Contact</h2>
+        <div class="contact-card">
+            <p>City Council Office</p>
+            <p>Email: info@localcity.gov</p>
+            <p>Phone: 1800-123-456</p>
+        </div>
+    </section>
+
+    <section id="boxModelBoard" class="panel-block">
+        <h2>Box Model Demo</h2>
+        <div class="box-row">
+            <div class="sample-box">Visible Box</div>
+            <div class="sample-box hidden-space">Hidden (visibility) - space remains</div>
+            <div class="sample-box hidden-layout">Hidden (display) - no space</div>
+        </div>
+    </section>
+
+    <footer id="siteFooter">
+        <p>&copy; 2026 Local City Council</p>
+    </footer>
+</body>
+</html>
